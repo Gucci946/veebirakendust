@@ -26,6 +26,18 @@
         </tr>
         <tr>
             <td>
+                <!-- Tekstkast -->
+                <label for="perenimi">Perenimi:</label>
+            </td>
+            <td>
+                <input type="text" id="perenimi" placeholder="Ronaldo" oninput="nimiLugemineKastist()">
+            </td>
+            <td>
+                <div id="vastus6"></div>
+            </td>
+        </tr>
+        <tr>
+            <td>
                 <!-- ripploend või rippmenüü -->
                 <label for="stiil">Vali meeldivaim sport:</label>
             </td>
@@ -51,14 +63,21 @@
                 </strong>
             </td>
             <td>
-                <input type="jõusaalis" name="saal" id="gym" value="gym" onclick="radioValik()">
+                <input type="radio" name="saal" id="gym" value="gym" onclick="radioValik()">
                 <label for="gym">Gym</label>
                 <br>
-                <input type="jõusaalis" name="saal" id="my fitness" value="my fitness" onclick="radioValik()">
-                <label for="my fitness">My fitness</label>
+
+                <input type="radio" name="saal" id="myfitness" value="my fitness" onclick="radioValik()">
+                <label for="myfitness">My fitness</label>
                 <br>
-                <input type="jõusaalis" name="saal" id="lemon gym" value="lemon gym" onclick="radioValik()">
-                <label for="lemon gym">lemon gym</label>
+
+                <input type="radio" name="saal" id="lemongym" value="lemon gym" onclick="radioValik()">
+                <label for="lemongym">Lemon Gym</label>
+                <br>
+
+                <input type="radio" name="saal" id="BallGym" value="Ball gym" onclick="radioValik()">
+                <label for="ballgym">Ball Gym</label>
+
             </td>
             <td>
                 <div id="vastus2"></div>
@@ -69,14 +88,14 @@
                 <!-- checkbox - markerruut -->
                 <fieldset>
                     <legend>Tee oma valikud - lemmik ansambel</legend>
-                    <input type="checkbox" name="lemmikud" id="rollingstones" value="Rolling Stones" onchange="checkboxValik()">
-                    <label for="rollingstones">Rolling stones</label>
+                    <input type="checkbox" name="lemmikud" id="fullbody" value="Full Body" onchange="checkboxValik()">
+                    <label for="fullbody">Rolling stones</label>
                     <br>
-                    <input type="checkbox" name="lemmikud" id="systemofdown" value="System of Down" onchange="checkboxValik()">
-                    <label for="systemofdown">System of Down</label>
+                    <input type="checkbox" name="lemmikud" id="brosplit" value="Bro Split" onchange="checkboxValik()">
+                    <label for="brosplit">System of Down</label>
                     <br>
-                    <input type="checkbox" name="lemmikud" id="metallica" value="Metallica" onchange="checkboxValik()">
-                    <label for="metallica">Metallica</label>
+                    <input type="checkbox" name="lemmikud" id="arnoldsplit" value="Arnold Split" onchange="checkboxValik()">
+                    <label for="arnoldsplit">Metallica</label>
                     <br>
                 </fieldset>
             </td>
@@ -87,12 +106,12 @@
         <tr>
             <td>
                 <!-- range - vahemik -->
-                <label for="tund">
-                    Mitu tundi päevas sa kuulad muusikat?
+                <label for="ajakava">
+                    Mitu korda nädalas sa jõusaalis treenid?
                 </label>
             </td>
             <td>
-                0<input type="range" id="tund" min="0" max="24" onchange="rangeValik()">24
+                0<input type="range" id="ajakava" min="0" max="7" onchange="rangeValik()">7
             </td>
             <td>
                 <div id="vastus4"></div>

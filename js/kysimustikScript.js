@@ -6,22 +6,36 @@ function nimiLugemineKastist(){
     vastus1.style.backgroundColor="lightgreen";
 
     return nimi.value;
+
+    function perenimiLugemineKastist(){
+        let vastus6=document.getElementById("vastus6");
+        let perenimi=document.getElementById("perenimi");
+
+        vastus6.innerHTML="Sisestatud nimi on: "+perenimi.value;
+        vastus6.style.backgroundColor="lightgreen";
+
+        return perenimi.value;
+
+
 }//radio valikud
 function radioValik(){
     let vastus2=document.getElementById("vastus2");
-    let spotify=document.getElementById("spotify");
-    let raadio=document.getElementById("raadio");
-    let vinyl=document.getElementById("vinüülplaat");
-    let pilt=document.getElementById("pilt");
+    let gym=document.getElementById("gym");
+    let myfitness=document.getElementById("my-fitness");
+    let lemongym=document.getElementById("vinüülplaat");
+    let BallGym=document.getElementById("pilt");
 
     let valik="";
-    if(spotify.checked){
-        valik=spotify.value;
+    if(gym.checked){
+        valik=gym.value;
         pilt.src="../images/smile.png";
-    } else if(raadio.checked){
-        valik=raadio.value;
-    } else if(vinyl.checked){
-        valik=vinyl.value;
+    } else if(myfitness.checked){
+        valik=myfitness.value;
+    } else if(lemongym.checked){
+        valik=lemongym.value;
+        else if(BallGym.checked){
+            valik=BallGym.value;
+        }
     } else{
         valik="palun tee oma valik";
     }
