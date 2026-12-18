@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JS: Objektid ja meetodid</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f5;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b58;
+        }
+
+        h2 {
+            color: #315b87;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px #00000010;
+        }
+
+        .book {
+            background: #eaf2fc;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 7px;
+        }
+
+        .result {
+            background: #f1f8f2;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .label {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript: Objektid ja meetodid</h1>
+
+    <p style="text-align:center">
+        Objektid, meetodid, massiivid ja raamatukogu
+    </p>
+
+    <div class="section">
+        <h2>1. Objekti loomine ja omadustele ligipääs</h2>
+        <div id="autoTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. Objekti meetodid ja this</h2>
+        <div id="meetodiTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. Objektide massiiv</h2>
+        <div id="massiiviTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>4. Objektide lisamine massiivi</h2>
+        <div id="lisamiseTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>5. Otsimine meetodiga find()</h2>
+        <div id="findTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>6. Massiivi filtreerimine</h2>
+        <div id="filterTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>7. Massiivi sorteerimine</h2>
+        <div id="sortTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>8. Praktiline ülesanne: raamatu objekt</h2>
+        <div id="raamatuTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>9. Raamatukogu objekt</h2>
+        <div id="raamatuteNimekiri"></div>
+    </div>
+
+    <div class="section">
+        <h2>10. Raamatukogu statistika</h2>
+        <div id="statistikaTulemus" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>11. Kõige uuem raamat</h2>
+        <div id="uusimRaamat" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>12. Konsooli väljund</h2>
+        <p>
+            Ava brauseris F12 ja vali Console,
+            et näha JavaScripti väljundit.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>13. Raamatukogu statistika</h2>
+        <div id="statistikaTulemus2" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>14. Raamatukogu statistika</h2>
+        <div id="statistikaTulemus3" class="result"></div>
+    </div>
+
+</div>
+
+<!-- JavaScript подключается только один раз -->
+<script src="script.js"></script>
+
+</body>
+</html>
