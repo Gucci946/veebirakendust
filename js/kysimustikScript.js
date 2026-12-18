@@ -1,164 +1,139 @@
 
-// Nime lugemine tekstikastist
-function nimiLugemineKastist() {
-    let vastus1 = document.getElementById("vastus1");
-    let nimi = document.getElementById("nimi");
+function nimiLugemineKastist(){
+    let vastus1=document.getElementById("vastus1");
+    let nimi=document.getElementById("nimi");
 
-    vastus1.textContent = "Sisestatud nimi on: " + nimi.value;
-    vastus1.style.backgroundColor = "lightgreen";
+    vastus1.innerHTML="Sisestatud nimi on: "+nimi.value;
+    vastus1.style.backgroundColor="lightgreen";
 
     return nimi.value;
 }
 
+function perenimiLugemineKastist(){
+    let vastus6=document.getElementById("vastus6");
+    let perenimi=document.getElementById("perenimi");
 
-// Perenime lugemine tekstikastist
-function perenimiLugemineKastist() {
-    let vastus6 = document.getElementById("vastus6");
-    let perenimi = document.getElementById("perenimi");
-
-    vastus6.textContent = "Sisestatud perenimi on: " + perenimi.value;
-    vastus6.style.backgroundColor = "lightgreen";
+    vastus6.innerHTML="Sisestatud perenimi on: "+perenimi.value;
+    vastus6.style.backgroundColor="lightgreen";
 
     return perenimi.value;
 }
 
 
-// Radio valikud
-function radioValik() {
-    let vastus2 = document.getElementById("vastus2");
-    let valitud = document.querySelector('input[name="saal"]:checked');
+//radio valikud
+function radioValik(){
+    let vastus2=document.getElementById("vastus2");
+    let gym=document.getElementById("gym");
+    let myfitness=document.getElementById("myfitness");
+    let lemongym=document.getElementById("lemongym");
+    let BallGym=document.getElementById("BallGym");
 
-    let valik = "";
+    let valik="";
 
-    if (valitud) {
-        valik = valitud.value;
-    } else {
-        valik = "Palun tee oma valik!";
+    if(gym.checked){
+        valik=gym.value;
+    } else if(myfitness.checked){
+        valik=myfitness.value;
+    } else if(lemongym.checked){
+        valik=lemongym.value;
+    } else if(BallGym.checked){
+        valik=BallGym.value;
+    } else{
+        valik="palun tee oma valik";
     }
 
-    vastus2.textContent = "Valitud jõusaal: " + valik;
-    vastus2.style.backgroundColor = "lightgreen";
-
-    return valitud ? valitud.value : "Ei ole valitud";
-}
-
-
-// Checkbox valikud
-function checkboxValik() {
-    let vastus3 = document.getElementById("vastus3");
-
-    let valitud = document.querySelectorAll(
-        'input[name="lemmikud"]:checked'
-    );
-
-    let valikud = [];
-
-    for (let i = 0; i < valitud.length; i++) {
-        valikud.push(valitud[i].value);
-    }
-
-    let valik2 = "";
-
-    if (valikud.length > 0) {
-        valik2 = valikud.join(", ");
-    } else {
-        valik2 = "Tee oma valik!";
-    }
-
-    vastus3.textContent = "Sinu lemmikud on: " + valik2;
-    vastus3.style.backgroundColor = "lightgreen";
-
-    return valikud.length > 0 ? valik2 : "Ei ole valitud";
-}
-
-
-// Range valik
-function rangeValik() {
-    let vastus4 = document.getElementById("vastus4");
-    let ajakava = document.getElementById("ajakava");
-
-    vastus4.textContent =
-        "Treeninguid nädalas: " + ajakava.value;
-
-    vastus4.style.backgroundColor = "lightgreen";
-
-    return ajakava.value;
-}
-
-
-// Select valik
-function selectValik() {
-    let vastus5 = document.getElementById("vastus5");
-    let stiil = document.getElementById("stiil");
-
-    let valik = "";
-
-    if (stiil.selectedIndex !== 0) {
-        valik = stiil.options[stiil.selectedIndex].text;
-        vastus5.textContent = "Sa valisid: " + valik;
-    } else {
-        vastus5.textContent = "Palun tee oma valik!";
-        valik = "Ei ole valitud";
-    }
-
-    vastus5.style.backgroundColor = "lightgreen";
+    //vastus
+    vastus2.innerHTML="Valik: " + valik;
 
     return valik;
 }
 
 
-// Kõikide andmete näitamine
-function naitaKoike() {
-    let vastusKoik = document.getElementById("vastusKoik");
+//checkbox valik
+function checkboxValik(){
+    let vastus3=document.getElementById("vastus3");
+    let system=document.getElementById("brosplit");
+    let metall=document.getElementById("arnoldsplit");
+    let rolling=document.getElementById("fullbody");
 
-    let nimi = nimiLugemineKastist();
-    let perenimi = perenimiLugemineKastist();
-    let saal = radioValik();
-    let lemmikud = checkboxValik();
-    let treeningud = rangeValik();
-    let sport = selectValik();
+    let valik2="";
 
-    let email = document.getElementById("email").value;
-    let kuupaev = document.getElementById("kuupaev").value;
-    let varv = document.getElementById("varv").value;
-    let vanus = document.getElementById("vanus").value;
-
-    let fail = document.getElementById("fail");
-    let failiNimi = "Faili pole valitud";
-
-    if (fail.files.length > 0) {
-        failiNimi = fail.files[0].name;
+    if(system.checked){
+        valik2+=system.value + ', <br>';
     }
 
-    // Koondame kõik vastused ühte kohta
-    let kokkuvote = [
-        "SINU ANDMED:",
-        "Nimi: " + (nimi || "Pole sisestatud"),
-        "Perenimi: " + (perenimi || "Pole sisestatud"),
-        "Lemmik sport: " + sport,
-        "Jõusaal: " + saal,
-        "Lemmik ansamblid: " + lemmikud,
-        "Treeninguid nädalas: " + treeningud,
-        "E-post: " + (email || "Pole sisestatud"),
-        "Sünnikuupäev: " + (kuupaev || "Pole valitud"),
-        "Lemmikvärv: " + varv,
-        "Vanus: " + (vanus || "Pole sisestatud"),
-        "Fail: " + failiNimi
-    ];
+    if(metall.checked){
+        valik2+=metall.value + ', <br>';
+    }
 
-    vastusKoik.textContent = kokkuvote.join("\n");
-    vastusKoik.style.whiteSpace = "pre-line";
-    vastusKoik.style.backgroundColor = "lightyellow";
+    if(rolling.checked){
+        valik2+=rolling.value + ', <br>';
+    }
+
+    if(valik2==""){
+        valik2="Tee oma valik!";
+    }
+
+    vastus3.innerHTML="Sinu lemmikud on : " + valik2;
+    vastus3.style.backgroundColor="lightgreen";
+
+    return valik2;
 }
 
 
-// Andmete puhastamine
-function puhasta() {
-    document.getElementById("vastus1").textContent = "";
-    document.getElementById("vastus2").textContent = "";
-    document.getElementById("vastus3").textContent = "";
-    document.getElementById("vastus4").textContent = "";
-    document.getElementById("vastus5").textContent = "";
-    document.getElementById("vastus6").textContent = "";
-    document.getElementById("vastusKoik").textContent = "";
+//range
+function rangeValik(){
+    let vastus4=document.getElementById("vastus4");
+    let tund=document.getElementById("ajakava");
+
+    vastus4.innerHTML="Sa treenid: " + tund.value + " korda nädalas";
+
+    return tund.value;
+}
+
+
+//select valik
+function selectValik(){
+    let vastus5=document.getElementById("vastus5");
+    let stiil=document.getElementById("stiil");
+
+    //0--1.rida loetelus
+    if(stiil.selectedIndex!==0){
+        vastus5.innerHTML="Sa valisid "+stiil.options[stiil.selectedIndex].text;
+    } else{
+        vastus5.innerHTML="palun tee oma valik";
+    }
+
+    return stiil.options[stiil.selectedIndex].text;
+}
+
+
+//kasutab teisi funktsioone
+function naitaKoike(){
+    let vastusKoik=document.getElementById("vastusKoik");
+
+    let nimi=nimiLugemineKastist();
+    let perenimi=perenimiLugemineKastist();
+    let valik=radioValik();
+    let valik2=checkboxValik();
+    let tund=rangeValik();
+    let stiil=selectValik();
+
+    vastusKoik.innerHTML="Sinu nimi on: " +nimi+'<br>'+
+        'Sinu perenimi on: '+perenimi+'<br>'+
+        'Sinu lemmikud on : ' + valik2 + '<br>'+
+        'Sa kasutad '+valik +'<br>' +
+        'Sa treenid '+tund+' korda nädalas<br>'+
+        'Sa valisid '+stiil;
+}
+
+
+function puhasta(){
+    document.getElementById("vastus1").innerHTML="";
+    document.getElementById("vastus2").innerHTML="";
+    document.getElementById("vastus3").innerHTML="";
+    document.getElementById("vastus4").innerHTML="";
+    document.getElementById("vastus5").innerHTML="";
+    document.getElementById("vastus6").innerHTML="";
+    document.getElementById("vastusKoik").innerHTML="";
 }

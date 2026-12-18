@@ -5,23 +5,23 @@
     <meta charset="UTF-8">
     <title>Spordi küsimustik</title>
     <link rel="stylesheet" href="vormStyle.css">
-    <script src="../js/kysimustikScript.js" defer></script>
+    <script src="../js/kysimustikScript.js"></script>
 </head>
 <body>
 
 <h1>Spordi küsimustik</h1>
 <div>HTML vormid ja nupud</div>
 
-<form id="spordiVorm">
-
+<form action="#">
+    <!-- c + tab kommentaar -->
     <table border="1">
         <tr>
             <td>
+                <!-- Tekstkast -->
                 <label for="nimi">Nimi:</label>
             </td>
             <td>
-                <input type="text" id="nimi" placeholder="Ronaldo"
-                       oninput="nimiLugemineKastist()">
+                <input type="text" id="nimi" placeholder="Ronaldo" oninput="nimiLugemineKastist()">
             </td>
             <td>
                 <div id="vastus1"></div>
@@ -30,11 +30,11 @@
 
         <tr>
             <td>
+                <!-- Tekstkast -->
                 <label for="perenimi">Perenimi:</label>
             </td>
             <td>
-                <input type="text" id="perenimi" placeholder="Ronaldo"
-                       oninput="perenimiLugemineKastist()">
+                <input type="text" id="perenimi" placeholder="Ronaldo" oninput="perenimiLugemineKastist()">
             </td>
             <td>
                 <div id="vastus6"></div>
@@ -43,16 +43,17 @@
 
         <tr>
             <td>
+                <!-- ripploend või rippmenüü -->
                 <label for="stiil">Vali meeldivaim sport:</label>
             </td>
             <td>
                 <select name="stiil" id="stiil" onchange="selectValik()">
-                    <option value="">Vali...</option>
-                    <option value="Karate">Karate</option>
-                    <option value="Jalgpall">Jalgpall</option>
-                    <option value="Võrkpall">Võrkpall</option>
-                    <option value="Korvpall">Korvpall</option>
-                    <option value="Jäähoki">Jäähoki</option>
+                    <option value="vali">vali..</option>
+                    <option value="hiphop">karate</option>
+                    <option value="kantri">jalgpall</option>
+                    <option value="rock">võrkpall</option>
+                    <option value="metal">korvpall</option>
+                    <option value="jazz">hokki</option>
                 </select>
             </td>
             <td>
@@ -62,27 +63,27 @@
 
         <tr>
             <td>
-                <strong>Mis jõusaalis sa käid?</strong>
+                <!-- radio nupud -üks valik mitmest -->
+                <strong>
+                    Mis jõusaalis sa käid?
+                </strong>
             </td>
             <td>
-                <input type="radio" name="saal" id="gym" value="Gym"
-                       onclick="radioValik()">
+                <input type="radio" name="saal" id="gym" value="gym" onclick="radioValik()">
                 <label for="gym">Gym</label>
                 <br>
 
-                <input type="radio" name="saal" id="myfitness" value="My Fitness"
-                       onclick="radioValik()">
-                <label for="myfitness">My Fitness</label>
+                <input type="radio" name="saal" id="myfitness" value="my fitness" onclick="radioValik()">
+                <label for="myfitness">My fitness</label>
                 <br>
 
-                <input type="radio" name="saal" id="lemongym" value="Lemon Gym"
-                       onclick="radioValik()">
+                <input type="radio" name="saal" id="lemongym" value="lemon gym" onclick="radioValik()">
                 <label for="lemongym">Lemon Gym</label>
                 <br>
 
-                <input type="radio" name="saal" id="ballgym" value="Ball Gym"
-                       onclick="radioValik()">
-                <label for="ballgym">Ball Gym</label>
+                <input type="radio" name="saal" id="BallGym" value="Ball gym" onclick="radioValik()">
+                <label for="BallGym">Ball Gym</label>
+
             </td>
             <td>
                 <div id="vastus2"></div>
@@ -91,22 +92,22 @@
 
         <tr>
             <td colspan="2">
+                <!-- checkbox - markerruut -->
                 <fieldset>
                     <legend>Tee oma valikud - lemmik ansambel</legend>
 
-                    <input type="checkbox" name="lemmikud" id="fullbody"
-                           value="Rolling Stones" onchange="checkboxValik()">
-                    <label for="fullbody">Rolling Stones</label>
+                    <input type="checkbox" name="lemmikud" id="fullbody" value="Rolling Stones" onchange="checkboxValik()">
+                    <label for="fullbody">Rolling stones</label>
                     <br>
 
-                    <input type="checkbox" name="lemmikud" id="brosplit"
-                           value="System of a Down" onchange="checkboxValik()">
-                    <label for="brosplit">System of a Down</label>
+                    <input type="checkbox" name="lemmikud" id="brosplit" value="System of Down" onchange="checkboxValik()">
+                    <label for="brosplit">System of Down</label>
                     <br>
 
-                    <input type="checkbox" name="lemmikud" id="arnoldsplit"
-                           value="Metallica" onchange="checkboxValik()">
+                    <input type="checkbox" name="lemmikud" id="arnoldsplit" value="Metallica" onchange="checkboxValik()">
                     <label for="arnoldsplit">Metallica</label>
+                    <br>
+
                 </fieldset>
             </td>
             <td>
@@ -116,15 +117,13 @@
 
         <tr>
             <td>
+                <!-- range - vahemik -->
                 <label for="ajakava">
                     Mitu korda nädalas sa jõusaalis treenid?
                 </label>
             </td>
             <td>
-                0
-                <input type="range" id="ajakava" min="0" max="7"
-                       value="0" oninput="rangeValik()">
-                7
+                0<input type="range" id="ajakava" min="0" max="7" onchange="rangeValik()">7
             </td>
             <td>
                 <div id="vastus4"></div>
@@ -132,54 +131,8 @@
         </tr>
 
         <tr>
-            <td>
-                <label for="email">E-posti aadress:</label>
-            </td>
-            <td>
-                <input type="email" id="email" placeholder="nimi@gmail.com">
-            </td>
-            <td></td>
-        </tr>
-
-        <tr>
-            <td>
-                <label for="kuupaev">Sünnikuupäev:</label>
-            </td>
-            <td>
-                <input type="date" id="kuupaev">
-            </td>
-            <td></td>
-        </tr>
-
-        <tr>
-            <td>
-                <label for="varv">Sinu lemmikvärv:</label>
-            </td>
-            <td>
-                <input type="color" id="varv">
-            </td>
-            <td></td>
-        </tr>
-
-        <tr>
-            <td>
-                <label for="vanus">Vanus:</label>
-            </td>
-            <td>
-                <input type="number" id="vanus" min="1" max="100"
-                       placeholder="18">
-            </td>
-            <td></td>
-        </tr>
-
-        <tr>
-            <td>
-                <label for="fail">Lisa pilt:</label>
-            </td>
-            <td>
-                <input type="file" id="fail" accept="image/*">
-            </td>
-            <td></td>
+            <td>Input type=color, file, email, jne kokku 5-6tk</td>
+            <td>w3schools.com</td>
         </tr>
 
         <tr>
@@ -187,8 +140,7 @@
                 <input type="reset" value="Puhasta" onclick="puhasta()">
             </td>
             <td>
-                <input type="button" value="Näita/Loe andmed"
-                       onclick="naitaKoike()">
+                <input type="button" value="Näita/Loe andmed" onclick="naitaKoike()">
             </td>
             <td>
                 <div id="vastusKoik"></div>
